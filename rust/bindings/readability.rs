@@ -75,7 +75,6 @@ impl PySyllableMap {
 #[pyclass(
     frozen,
     get_all,
-    skip_from_py_object,
     name = "TextCounts",
     module = "kaos_nlp_core._rust.readability"
 )]

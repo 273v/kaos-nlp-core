@@ -8,8 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- zstd is now 0.14 (bundled libzstd 1.6.0) and serde_json at least 1.0.157,
+  which clears RUSTSEC-2026-0391, the zstd-safe and zstd-sys advisories, and
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659.
+- Refreshed `uv.lock` and `Cargo.lock`, which clears the remaining known
+  vulnerabilities in locked packages.
+
 ### Changed
 
+- Updated PyO3 and rust-numpy to 0.30, lru to 0.19 and the pinned GitHub
+  Actions.
+- ahash is pinned to 0.8.12. Later 0.8 releases hash differently, which would
+  change stored MinHash signatures.
 - `tests/scale/` no longer rewrites the committed `docs/benchmarks/*.json`
   reports on every run (the documented `pytest tests/` gate includes
   `slow`, so a routine local run left the tree dirty). Writing is now

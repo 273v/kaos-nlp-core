@@ -219,7 +219,7 @@ class DocumentCollection:
                 forwarded to :meth:`from_records`.
         """
         try:
-            from datasets import load_dataset  # ty: ignore[unresolved-import]
+            from datasets import load_dataset  # ty: ignore[import-not-found]
         except ImportError as exc:
             msg = "datasets is required for from_huggingface()"
             raise ImportError(msg) from exc

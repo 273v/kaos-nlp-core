@@ -25,12 +25,7 @@ use crate::core::quality::{
 // ── Typed result pyclasses ─────────────────────────────────────────────────
 
 /// Single-pass character-class counts.
-#[pyclass(
-    frozen,
-    get_all,
-    skip_from_py_object,
-    module = "kaos_nlp_core._rust.quality"
-)]
+#[pyclass(frozen, get_all, module = "kaos_nlp_core._rust.quality")]
 #[derive(Clone)]
 pub(crate) struct PyCharClassCounts {
     pub(crate) total_chars: u64,
@@ -50,12 +45,7 @@ pub(crate) struct PyCharClassCounts {
 }
 
 /// Token-level statistics.
-#[pyclass(
-    frozen,
-    get_all,
-    skip_from_py_object,
-    module = "kaos_nlp_core._rust.quality"
-)]
+#[pyclass(frozen, get_all, module = "kaos_nlp_core._rust.quality")]
 #[derive(Clone)]
 pub(crate) struct PyWordStats {
     pub(crate) num_words: u64,
@@ -69,12 +59,7 @@ pub(crate) struct PyWordStats {
 }
 
 /// Combined raw-metrics result returned by `analyze_text`.
-#[pyclass(
-    frozen,
-    get_all,
-    skip_from_py_object,
-    module = "kaos_nlp_core._rust.quality"
-)]
+#[pyclass(frozen, get_all, module = "kaos_nlp_core._rust.quality")]
 #[derive(Clone)]
 pub(crate) struct PyQualityRaw {
     pub(crate) chars: PyCharClassCounts,

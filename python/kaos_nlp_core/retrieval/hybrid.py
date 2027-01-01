@@ -149,7 +149,7 @@ class HybridRetriever:
         # below resolves at runtime when the optional sibling is installed.
         # Static type checking suppressed with an inline directive.
         try:
-            from kaos_nlp_transformers.retrieval import EmbeddingRetriever  # ty: ignore[unresolved-import]  # noqa: I001
+            from kaos_nlp_transformers.retrieval import EmbeddingRetriever  # ty: ignore[import-not-found]
 
             dense = EmbeddingRetriever.from_corpus(
                 corpus, group_by=group_by, model_id=model_id, batch_size=batch_size

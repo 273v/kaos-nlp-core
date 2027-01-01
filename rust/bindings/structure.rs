@@ -41,8 +41,7 @@ use crate::core::structure::{
 /// [`HeadingFeatureVector`] one-to-one.
 #[pyclass(
     name = "HeadingFeatureVector",
-    module = "kaos_nlp_core._rust.structure",
-    skip_from_py_object
+    module = "kaos_nlp_core._rust.structure"
 )]
 #[derive(Clone, Copy)]
 struct PyHeadingFeatureVector {
@@ -168,11 +167,7 @@ impl PyHeadingFeatureVector {
 
 // ─── HeadingCandidate ─────────────────────────────────────────────────────
 
-#[pyclass(
-    name = "HeadingCandidate",
-    module = "kaos_nlp_core._rust.structure",
-    skip_from_py_object
-)]
+#[pyclass(name = "HeadingCandidate", module = "kaos_nlp_core._rust.structure")]
 #[derive(Clone, Copy)]
 struct PyHeadingCandidate {
     inner: HeadingCandidate,

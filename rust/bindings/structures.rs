@@ -960,11 +960,7 @@ impl PySparseTermMatrix {
 
 /// One labeled half-open span `[start, end)`. Plain value object exposed
 /// to Python as a frozen dataclass-like struct.
-#[pyclass(
-    name = "LabeledSpan",
-    module = "kaos_nlp_core._rust.structures",
-    skip_from_py_object
-)]
+#[pyclass(name = "LabeledSpan", module = "kaos_nlp_core._rust.structures")]
 #[derive(Clone)]
 struct PyLabeledSpan {
     inner: LabeledSpan,

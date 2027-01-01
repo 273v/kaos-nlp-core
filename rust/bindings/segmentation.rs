@@ -19,11 +19,7 @@ use crate::core::segmentation::{
 /// Punkt model parameters (abbreviations, collocations, sentence starters, decision weights).
 ///
 /// Supports JSON and compressed (.npkt.gz) serialization.
-#[pyclass(
-    name = "PunktParameters",
-    module = "kaos_nlp_core._rust.segmentation",
-    skip_from_py_object
-)]
+#[pyclass(name = "PunktParameters", module = "kaos_nlp_core._rust.segmentation")]
 #[derive(Clone)]
 struct PyPunktParameters {
     inner: Arc<PunktParameters>,
@@ -545,11 +541,7 @@ fn segments_to_pylist(py: Python<'_>, text: &str, segs: &[Segment]) -> PyResult<
 /// Fields use **character offsets** (Python `str` indexing). The kind of
 /// `terminator` is exposed as a string: `"none"`, `"lf"`, `"cr"`, `"crlf"`,
 /// or `"other_unicode"`.
-#[pyclass(
-    name = "LineRecord",
-    module = "kaos_nlp_core._rust.segmentation",
-    skip_from_py_object
-)]
+#[pyclass(name = "LineRecord", module = "kaos_nlp_core._rust.segmentation")]
 #[derive(Clone)]
 struct PyLineRecord {
     inner: LineRecord,
@@ -722,11 +714,7 @@ impl PyLineRecord {
 
 /// Result of [`py_normalize`]. Wraps the normalized text and a list of
 /// source-side character offsets (one per char in `.text`).
-#[pyclass(
-    name = "NormalizedText",
-    module = "kaos_nlp_core._rust.segmentation",
-    skip_from_py_object
-)]
+#[pyclass(name = "NormalizedText", module = "kaos_nlp_core._rust.segmentation")]
 #[derive(Clone)]
 struct PyNormalizedText {
     /// The normalized text. Ownership is on the Python side once returned.
@@ -891,11 +879,7 @@ fn py_extract_line_records(py: Python<'_>, text: &str) -> PyResult<Py<PyList>> {
 // inherited from the surrounding `extract_line_records` convention.
 
 /// One detected run of repeated boilerplate.
-#[pyclass(
-    name = "BoilerplateRun",
-    module = "kaos_nlp_core._rust.segmentation",
-    skip_from_py_object
-)]
+#[pyclass(name = "BoilerplateRun", module = "kaos_nlp_core._rust.segmentation")]
 #[derive(Clone)]
 struct PyBoilerplateRun {
     inner: BoilerplateRun,
@@ -1041,11 +1025,7 @@ fn py_detect_boilerplate(
 // standing rule.
 
 /// One detected enumerator at the start of a line.
-#[pyclass(
-    name = "Enumerator",
-    module = "kaos_nlp_core._rust.segmentation",
-    skip_from_py_object
-)]
+#[pyclass(name = "Enumerator", module = "kaos_nlp_core._rust.segmentation")]
 #[derive(Clone)]
 struct PyEnumerator {
     inner: Enumerator,
