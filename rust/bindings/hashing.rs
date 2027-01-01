@@ -17,11 +17,7 @@ use super::util::{
 /// A MinHash signature: fixed-size sketch of a set for Jaccard similarity estimation.
 ///
 /// Created by MinHasher methods — not constructed directly.
-#[pyclass(
-    name = "MinHashSignature",
-    module = "kaos_nlp_core._rust.hashing",
-    skip_from_py_object
-)]
+#[pyclass(name = "MinHashSignature", module = "kaos_nlp_core._rust.hashing")]
 #[derive(Clone)]
 struct PyMinHashSignature {
     inner: MinHashSignature,

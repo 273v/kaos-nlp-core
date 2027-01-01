@@ -66,7 +66,7 @@ def load_tokenizer():
     # `tokenizers` is intentionally NOT in the dev group — this script is
     # invoked via `uv run --with huggingface_hub,tokenizers,datasets ...`
     # per the docstring. ty can't see it, but it resolves at run time.
-    from tokenizers import (  # ty: ignore[unresolved-import]
+    from tokenizers import (  # ty: ignore[import-not-found]
         Tokenizer,
     )
 
@@ -76,7 +76,7 @@ def load_tokenizer():
 
 def download_tokenized_corpus(repo: str, n_docs: int | None, shuffle: bool, tokenizer):
     """Stream a tokenized dataset and decode tokens to text."""
-    from datasets import load_dataset  # ty: ignore[unresolved-import]
+    from datasets import load_dataset  # ty: ignore[import-not-found]
 
     ds = load_dataset(repo, split="train", streaming=True)
     if shuffle:
@@ -102,7 +102,7 @@ def download_tokenized_corpus(repo: str, n_docs: int | None, shuffle: bool, toke
 
 def download_patent_corpus(repo: str, n_docs: int | None, shuffle: bool):
     """Stream the patents dataset (already raw text)."""
-    from datasets import load_dataset  # ty: ignore[unresolved-import]
+    from datasets import load_dataset  # ty: ignore[import-not-found]
 
     ds = load_dataset(repo, split="train", streaming=True)
     if shuffle:

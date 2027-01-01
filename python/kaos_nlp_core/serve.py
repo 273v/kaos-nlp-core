@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> None:
         # kaos-mcp ships in 0.1.0a2 (Wave 3). Lazy import resolves at runtime
         # when the optional sibling is installed; ty can't see it statically
         # in the per-module repo where the sibling is absent.
-        from kaos_mcp import KaosMCPServer, KaosMCPSettings  # ty: ignore[unresolved-import]
+        from kaos_mcp import KaosMCPServer, KaosMCPSettings  # ty: ignore[import-not-found]
     except ImportError as e:
         print(
             f"kaos-mcp and kaos-core are required for the MCP server: {e}\n"
